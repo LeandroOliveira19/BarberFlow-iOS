@@ -8,9 +8,9 @@ import { agoraApi, repositorio } from '@/dados/repositorio';
 import type { Barbearia, MarcacaoLocal } from '@/dados/tipos';
 import { idioma, t, textoErro } from '@/i18n';
 import { diaEMes, numeroWhatsApp, podeAlterar, podeContactar, podeMarcarOutraVez } from '@/regras';
-import { AvisoErro, Botao, Cartao, cores, letras, Texto, useMargemTopo } from '@/tema';
+import { AvisoErro, Botao, Cartao, letras, Texto, useEstilos, useMargemTopo, useTema, type Cores } from '@/tema';
+import { Entrada } from '@/tema/animacoes';
 
-const COR_ESTADO: Record<string, string> = { confirmada: cores.sucesso, cancelada: cores.erro, expirada: cores.textoSecundario, concluida: cores.dourado };
 const dataCurta = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 
 export default function Marcacoes() {
@@ -20,6 +20,9 @@ export default function Marcacoes() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [aAtualizar, setAAtualizar] = useState(false);
   const margem = useMargemTopo();
+  const { cores } = useTema();
+  const estilos = useEstilos(criar);
+  const COR_ESTADO: Record<string, string> = { confirmada: cores.sucesso, cancelada: cores.erro, expirada: cores.textoSecundario, concluida: cores.dourado };
 
   const ler = useCallback(async () => {
     const [l, sessao, c] = await Promise.all([armazenamento.marcacoes(), armazenamento.sessaoAtiva(), armazenamento.cliente()]);
@@ -83,13 +86,14 @@ export default function Marcacoes() {
           <Botao texto={t('marcacoes.marcar_agora')} aoTocar={() => router.navigate('/marcar')} />
         </View>
       }
-      renderItem={({ item: m }) => {
+      renderItem={({ item: m, index }) => {
         const [dia, mes] = diaEMes(m.inicio, idioma);
         const ativa = m.estado !== 'cancelada' && m.estado !== 'expirada';
         const pode = podeAlterar(m.estado, m.inicio, agora, horas);
         const contactar = podeContactar(m, agora);
         const wa = numeroWhatsApp(tel);
         return (
+          <Entrada indice={index}>
           <Cartao estilo={{ gap: 12 }}>
             <View style={[estilos.linha, !ativa && { opacity: 0.55 }]}>
               <View style={estilos.data}>
@@ -127,13 +131,14 @@ export default function Marcacoes() {
                 aoTocar={() => router.navigate({ pathname: '/marcar', params: { servico: m.servicoId!, barbeiro: m.barbeiroId! } })} />
             )}
           </Cartao>
+          </Entrada>
         );
       }}
     />
   );
 }
 
-const estilos = StyleSheet.create({
+const criar = (cores: Cores) => StyleSheet.create({
   lista: { padding: 16, paddingBottom: 120, gap: 12 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   data: { width: 58, height: 62, borderRadius: 16, backgroundColor: cores.douradoSuave, borderWidth: 1, borderColor: cores.douradoEscuro, alignItems: 'center', justifyContent: 'center' },

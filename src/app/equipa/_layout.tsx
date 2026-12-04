@@ -1,11 +1,11 @@
 // Pilha de ecrãs da Equipa: a lista e o detalhe de cada barbeiro (com botão de voltar).
 import { Stack } from 'expo-router';
 
-import { opcoesCabecalho } from '@/tema/cabecalho';
+import { useOpcoesCabecalho } from '@/tema/cabecalho';
 
 export default function EquipaLayout() {
   return (
-    <Stack screenOptions={opcoesCabecalho}>
+    <Stack screenOptions={useOpcoesCabecalho()}>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="[id]" options={{ title: '' }} />
     </Stack>

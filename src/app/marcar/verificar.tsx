@@ -8,7 +8,8 @@ import { armazenamento, type Pendente } from '@/dados/armazenamento';
 import { repositorio } from '@/dados/repositorio';
 import type { MarcacaoLocal } from '@/dados/tipos';
 import { t, textoErro } from '@/i18n';
-import { AvisoErro, Botao, Cartao, cores, Ecra, letras, Texto } from '@/tema';
+import { AvisoErro, Botao, Cartao, Ecra, letras, Texto, useEstilos, useTema, type Cores } from '@/tema';
+import { Entrada, VistoSucesso } from '@/tema/animacoes';
 
 /** Erros em que a marcação já não pode ser confirmada: volta-se ao início do Marcar. */
 const TERMINAIS = ['expirada', 'token_invalido', 'marcacao_nao_encontrada', 'estado_invalido'];
@@ -21,6 +22,8 @@ export default function Verificar() {
   const [info, setInfo] = useState<string | null>(null);
   const [aEnviar, setAEnviar] = useState(false);
   const [confirmada, setConfirmada] = useState<MarcacaoLocal | null>(null);
+  const { cores } = useTema();
+  const estilos = useEstilos(criar);
 
   useFocusEffect(useCallback(() => {
     if (confirmada) return;
@@ -67,13 +70,13 @@ export default function Verificar() {
     return (
       <Ecra comCabecalho>
         <View style={estilos.sucesso}>
-          <View style={estilos.circulo}><Texto estilo={{ fontSize: 48, color: cores.dourado }}>✓</Texto></View>
-          <Texto v="titulo" estilo={{ textAlign: 'center' }}>{t('verificar.sucesso')}</Texto>
-          <Cartao estilo={{ alignSelf: 'stretch' }}>
+          <VistoSucesso estiloCirculo={estilos.circulo}><Texto estilo={{ fontSize: 48, color: cores.dourado }}>✓</Texto></VistoSucesso>
+          <Entrada indice={3}><Texto v="titulo" estilo={{ textAlign: 'center' }}>{t('verificar.sucesso')}</Texto></Entrada>
+          <Entrada indice={4} estilo={{ alignSelf: 'stretch' }}><Cartao>
             <Texto estilo={{ textAlign: 'center' }}>
               {`${t('marcacoes.com', { servico: confirmada.servicoNome, barbeiro: confirmada.barbeiroNome })}\n${confirmada.inicio.slice(8, 10)}/${confirmada.inicio.slice(5, 7)}/${confirmada.inicio.slice(0, 4)} · ${confirmada.inicio.slice(11, 16)}`}
             </Texto>
-          </Cartao>
+          </Cartao></Entrada>
           <Botao texto={t('verificar.ver_marcacoes')} estilo={{ alignSelf: 'stretch' }}
             aoTocar={() => { router.dismissTo('/marcar'); router.navigate('/marcacoes'); }} />
         </View>
@@ -84,10 +87,10 @@ export default function Verificar() {
   return (
     <Ecra comCabecalho>
       <Texto>{pendente?.emailEnviado === false ? t('verificar.email_falhou') : t('verificar.info', { email })}</Texto>
-      {pendente?.codigoDev ? <Texto estilo={{ color: '#64D2FF' }}>{t('verificar.codigo_dev', { codigo: pendente.codigoDev })}</Texto> : null}
+      {pendente?.codigoDev ? <Texto estilo={{ color: cores.info }}>{t('verificar.codigo_dev', { codigo: pendente.codigoDev })}</Texto> : null}
       <TextInput value={codigo} onChangeText={(v) => setCodigo(v.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad"
         textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={6} accessibilityLabel={t('verificar.codigo')}
-        placeholder="000000" placeholderTextColor="#444" style={estilos.codigo} />
+        placeholder="000000" placeholderTextColor={cores.textoSecundario} style={estilos.codigo} />
       {erro && <AvisoErro texto={erro} rotulo="" />}
       {info && <Texto v="secundario">{info}</Texto>}
       <Botao texto={t('verificar.confirmar')} aoTocar={confirmar} aCarregar={aEnviar} />
@@ -96,9 +99,9 @@ export default function Verificar() {
   );
 }
 
-const estilos = StyleSheet.create({
+const criar = (cores: Cores) => StyleSheet.create({
   codigo: {
-    minHeight: 64, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', backgroundColor: cores.superficie,
+    minHeight: 64, borderRadius: 16, borderWidth: 1, borderColor: cores.contornoCampo, backgroundColor: cores.superficie,
     color: cores.texto, fontFamily: letras.seminegrito, fontSize: 28, letterSpacing: 12, textAlign: 'center',
   },
   sucesso: { alignItems: 'center', gap: 18, paddingTop: 24 },

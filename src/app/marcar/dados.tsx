@@ -7,12 +7,14 @@ import { api } from '@/api';
 import { armazenamento } from '@/dados/armazenamento';
 import { t, textoErro } from '@/i18n';
 import { emailValido, nomeValido, paraNomeEfetivo, somarMinutos, telemovelValido } from '@/regras';
-import { AvisoErro, Botao, cores, Ecra, letras, Texto } from '@/tema';
+import { AvisoErro, Botao, Ecra, letras, Texto, useEstilos, useTema, type Cores } from '@/tema';
 
 function Campo({ rotulo, valor, aoMudar, erro, ajuda, teclado, auto }: {
   rotulo: string; valor: string; aoMudar: (v: string) => void; erro?: string | null; ajuda?: string;
   teclado?: 'default' | 'phone-pad' | 'email-address'; auto?: 'name' | 'tel' | 'email' | 'off';
 }) {
+  const { cores } = useTema();
+  const estilos = useEstilos(criar);
   return (
     <View style={{ gap: 6 }}>
       <Texto v="pequeno">{rotulo}</Texto>
@@ -87,9 +89,9 @@ export default function Dados() {
   );
 }
 
-const estilos = StyleSheet.create({
+const criar = (cores: Cores) => StyleSheet.create({
   campo: {
-    minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', paddingHorizontal: 14,
+    minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: cores.contornoCampo, paddingHorizontal: 14,
     color: cores.texto, fontFamily: letras.normal, fontSize: 16, backgroundColor: cores.superficie,
   },
 });

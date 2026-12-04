@@ -3,23 +3,25 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, ThemeProvider } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { preferencias } from '@/dados/preferencias';
 import { t } from '@/i18n';
-import { cores, fontesParaCarregar } from '@/tema';
+import { fontesParaCarregar, useTema } from '@/tema';
 
 SplashScreen.preventAutoHideAsync();
+// As Definições ficam em memória logo ao abrir (ex.: a vibração ao tocar)
+preferencias.ler();
 
-const tema = { ...DarkTheme, colors: { ...DarkTheme.colors, background: cores.fundo, card: cores.fundo, primary: cores.dourado, text: cores.texto } };
-
-export default function Raiz() {
-  const [fontesProntas] = useFonts(fontesParaCarregar);
-  useEffect(() => { if (fontesProntas) SplashScreen.hideAsync(); }, [fontesProntas]);
-  if (!fontesProntas) return null;
+function Separadores() {
+  const { cores } = useTema();
+  const tema = { ...DarkTheme, colors: { ...DarkTheme.colors, background: cores.fundo, card: cores.fundo, primary: cores.dourado, text: cores.texto } };
 
   return (
     <ThemeProvider value={tema}>
-      <NativeTabs tintColor={cores.dourado} backgroundColor={cores.fundo}>
+      <StatusBar style="light" />
+      <NativeTabs tintColor={cores.dourado}>
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Label>{t('tab.inicio')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
@@ -43,4 +45,11 @@ export default function Raiz() {
       </NativeTabs>
     </ThemeProvider>
   );
+}
+
+export default function Raiz() {
+  const [fontesProntas] = useFonts(fontesParaCarregar);
+  useEffect(() => { if (fontesProntas) SplashScreen.hideAsync(); }, [fontesProntas]);
+  if (!fontesProntas) return null;
+  return <Separadores />;
 }

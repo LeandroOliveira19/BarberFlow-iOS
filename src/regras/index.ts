@@ -25,6 +25,18 @@ export function diasCarrossel(hoje: string, maxDias: number, abertos: number[]):
   });
 }
 
+/** O carrossel mostra uma semana (hoje e os 6 dias seguintes), ou menos se a barbearia não deixar marcar tão à frente. */
+export const diasDaSemana = (hoje: string, maxDias: number, abertos: number[]): DiaCarrossel[] =>
+  diasCarrossel(hoje, Math.min(maxDias, 6), abertos);
+
+/** Data escolhida no calendário: 'ok', 'fechado' (dia sem atendimento) ou 'fora' (antes de hoje ou depois do prazo). */
+export function avaliarData(data: string, hoje: string, maxDias: number, abertos: number[]): 'ok' | 'fechado' | 'fora' {
+  const dias = Math.round((ms(data) - ms(hoje)) / 86_400_000);
+  if (dias < 0 || dias > Math.max(maxDias, 0)) return 'fora';
+  const d = new Date(ms(data)).getUTCDay();
+  return abertos.includes(d === 0 ? 7 : d) ? 'ok' : 'fechado';
+}
+
 /** Horários da manhã (antes das 12:00) e da tarde. */
 export function separarPorPeriodo(slots: string[]): [string[], string[]] {
   return [slots.filter((s) => s < '12:00'), slots.filter((s) => s >= '12:00')];
@@ -138,3 +150,34 @@ export const usarMensagemDoServidor = (idioma: string, codigo: string | null): b
 /** Chave do texto traduzido para um código de erro. */
 export const chaveErro = (codigo: string | null): string =>
   codigo && CODIGOS_CONHECIDOS.includes(codigo) ? `erro.${codigo}` : 'erro.generico';
+
+/* ---------- Visual ---------- */
+
+/** Altura de linha que não corta letras grandes (o iOS corta o topo quando a letra é maior do que a linha). */
+export function alturaLinha(tamanho: number | undefined, altura: number | undefined): number | undefined {
+  if (!tamanho) return altura;
+  return altura && altura >= tamanho * 1.2 ? altura : Math.ceil(tamanho * 1.25);
+}
+
+/* ---------- Definições ---------- */
+
+export type Preferencias = { lembrete: boolean; antecedencia: 60 | 120 | 1440; calendario: boolean; vibracao: boolean };
+export const ANTECEDENCIAS = [60, 120, 1440] as const;
+export const PREFERENCIAS_OMISSAO: Preferencias = { lembrete: true, antecedencia: 1440, calendario: false, vibracao: true };
+
+/** Preferências guardadas (JSON) → valores válidos; o que faltar ou vier estragado fica com o valor por omissão. */
+export function lerPreferencias(json: string | null): Preferencias {
+  let v: unknown = null;
+  try { v = json ? JSON.parse(json) : null; } catch { v = null; }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return { ...PREFERENCIAS_OMISSAO };
+  const o = v as Record<string, unknown>;
+  const bool = (k: 'lembrete' | 'calendario' | 'vibracao') => (typeof o[k] === 'boolean' ? (o[k] as boolean) : PREFERENCIAS_OMISSAO[k]);
+  const ant = ANTECEDENCIAS.find((a) => a === o.antecedencia) ?? PREFERENCIAS_OMISSAO.antecedencia;
+  return { lembrete: bool('lembrete'), antecedencia: ant, calendario: bool('calendario'), vibracao: bool('vibracao') };
+}
+
+/** Hora do lembrete (antecedência em minutos antes do início) ou null se essa hora já passou. */
+export function momentoLembrete(inicio: string, antecedencia: number, agora: string): string | null {
+  const quando = somarMinutos(inicio, -antecedencia);
+  return quando > agora ? quando : null;
+}

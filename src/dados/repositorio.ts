@@ -1,6 +1,8 @@
 // Único sítio que junta a API e os dados do telemóvel (os ecrãs só falam com este ficheiro), como na app Android.
 import { api, type Resultado } from '../api';
 import { armazenamento, type Pendente } from './armazenamento';
+import { adicionarAoCalendario, cancelarTodosLembretes, esquecerEventos, pedirNotificacoes, reagendarLembretes, tirarDoCalendario } from './lembretes';
+import { preferencias } from './preferencias';
 import type { Barbearia, MarcacaoLocal } from './tipos';
 
 let barbeariaEmMemoria: Barbearia | null = null;
@@ -23,13 +25,22 @@ export const repositorio = {
     return r;
   },
 
-  /** Depois de confirmar o código: guarda a marcação com o token e inicia a sessão. */
+  /** Depois de confirmar o código: guarda a marcação com o token, inicia a sessão, agenda o lembrete e, se pedido, põe no Calendário. */
   async confirmar(p: Pendente, token: string): Promise<MarcacaoLocal> {
     const m: MarcacaoLocal = { ...p.resumo, token, estado: 'confirmada' };
     await armazenamento.guardarMarcacao(m);
     await armazenamento.marcarSessao(true);
     await armazenamento.limparPendente();
+    const pref = await preferencias.ler();
+    if (pref.lembrete) await pedirNotificacoes();
+    await reagendarLembretes(await armazenamento.marcacoes(), pref, agoraApi());
+    if (pref.calendario) await adicionarAoCalendario(m, barbeariaEmMemoria?.morada?.trim() || null);
     return m;
+  },
+
+  /** Depois de mudar as definições: volta a agendar os lembretes de todas as marcações. */
+  async atualizarLembretes(): Promise<void> {
+    await reagendarLembretes(await armazenamento.marcacoes(), await preferencias.ler(), agoraApi());
   },
 
   /** Pergunta à API o estado atual das marcações guardadas e atualiza a lista do telemóvel. */
@@ -44,6 +55,7 @@ export const repositorio = {
         servicoId: s.servico_id ?? m.servicoId, barbeiroId: s.barbeiro_id ?? m.barbeiroId } : m;
     });
     await armazenamento.guardarMarcacoes(atualizadas);
+    await reagendarLembretes(atualizadas, await preferencias.ler(), agoraApi());
     return { ok: true, dados: atualizadas };
   },
 
@@ -52,8 +64,15 @@ export const repositorio = {
     if (!r.ok) return r;
     const nova = { ...m, estado: r.dados.estado };
     await armazenamento.guardarMarcacao(nova);
+    await reagendarLembretes(await armazenamento.marcacoes(), await preferencias.ler(), agoraApi());
+    await tirarDoCalendario(m.id);
     return { ok: true, dados: nova };
   },
 
-  terminarSessao: () => armazenamento.terminarSessao(),
+  /** Apaga os dados do cliente e os lembretes deste telemóvel (os eventos já criados no Calendário ficam lá). */
+  async terminarSessao(): Promise<void> {
+    await armazenamento.terminarSessao();
+    await cancelarTodosLembretes();
+    await esquecerEventos();
+  },
 };
