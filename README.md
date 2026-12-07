@@ -41,6 +41,13 @@ npx expo start          # aparece um QR code: abre-o com a câmara do iPhone (Ex
 - Para testar com a API do XAMPP no emulador Android:
   `EXPO_PUBLIC_API_BASE=http://10.0.2.2:8080/projeto/projeto/api/v1/index.php npx expo start --android`
 
+## Instalar no iPhone sem PC (.ipa)
+
+A cada push para `main`, o GitHub Actions (`.github/workflows/ipa.yml`) compila a app num Mac e gera o
+**RLBarber.ipa sem assinatura** (separador **Actions** → última execução → **RLBarber-ipa**). Instala-se com o
+**Sideloadly**, que assina com o Apple ID de quem instala (com um Apple ID gratuito a app dura 7 dias).
+Esta versão usa a API da UA: o iPhone tem de estar no eduroam ou com a VPN da UA.
+
 ## Testes e verificação
 
 ```bash

@@ -41,3 +41,7 @@ example
 # generated native folders
 /ios
 /android
+
+# Pastas nativas geradas pelo expo prebuild (só no GitHub Actions)
+/ios
+/android

@@ -9,7 +9,13 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "pt.rlbarber.cliente",
+      "infoPlist": {
+        "CFBundleLocalizations": ["pt", "en"],
+        "CFBundleDevelopmentRegion": "pt",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -35,7 +41,13 @@
         }
       ],
       "expo-localization",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "A RLBarber põe as tuas marcações no Calendário do iPhone, se o pedires nas Definições."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
