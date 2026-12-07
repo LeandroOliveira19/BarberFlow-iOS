@@ -180,3 +180,7 @@ export function momentoLembrete(inicio: string, antecedencia: number, agora: str
   const quando = somarMinutos(inicio, -antecedencia);
   return quando > agora ? quando : null;
 }
+
+/** #CODIGO: o código só aparece no ecrã se o email não foi enviado (com email enviado, o cliente vai buscá-lo ao email). */
+export const codigoParaMostrar = (codigoDev: string | null | undefined, emailEnviado: boolean): string | null =>
+  codigoDev && codigoDev.trim() && !emailEnviado ? codigoDev : null;

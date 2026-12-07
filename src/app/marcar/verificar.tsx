@@ -9,6 +9,7 @@ import { armazenamento, type Pendente } from '@/dados/armazenamento';
 import { repositorio } from '@/dados/repositorio';
 import type { MarcacaoLocal } from '@/dados/tipos';
 import { t, textoErro } from '@/i18n';
+import { codigoParaMostrar } from '@/regras';
 import { AvisoErro, Botao, Cartao, Ecra, letras, Texto, useEstilos, useTema, type Cores } from '@/tema';
 import { Entrada, VistoSucesso } from '@/tema/animacoes';
 
@@ -91,10 +92,12 @@ export default function Verificar() {
     );
   }
 
+  const codigoNoEcra = codigoParaMostrar(pendente?.codigoDev, pendente?.emailEnviado ?? true);
   return (
     <Ecra comCabecalho>
       <Texto>{pendente?.emailEnviado === false ? t('verificar.email_falhou') : t('verificar.info', { email })}</Texto>
-      {pendente?.codigoDev ? <Texto estilo={{ color: cores.info }}>{t('verificar.codigo_dev', { codigo: pendente.codigoDev })}</Texto> : null}
+      {/* #CODIGO: só aparece se o email não foi enviado */}
+      {codigoNoEcra ? <Texto estilo={{ color: cores.info }}>{t('verificar.codigo_dev', { codigo: codigoNoEcra })}</Texto> : null}
       <TextInput value={codigo} onChangeText={(v) => setCodigo(v.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad"
         textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={6} accessibilityLabel={t('verificar.codigo')}
         placeholder="000000" placeholderTextColor={cores.textoSecundario} style={estilos.codigo} />

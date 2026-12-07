@@ -1,6 +1,6 @@
 // #TESTES #DEFINICOES: preferências guardadas e hora do lembrete.
 import { describe, expect, test } from '@jest/globals';
-import { lerPreferencias, momentoLembrete, PREFERENCIAS_OMISSAO } from '..';
+import { codigoParaMostrar, lerPreferencias, momentoLembrete, PREFERENCIAS_OMISSAO } from '..';
 
 describe('preferências guardadas', () => {
   test('sem nada guardado: lembrete 1 dia antes, sem calendário, com vibração', () => {
@@ -29,5 +29,16 @@ describe('hora do lembrete', () => {
     expect(momentoLembrete('2026-12-04 18:00:00', 1440, agora)).toBeNull();
     expect(momentoLembrete('2026-12-04 11:00:00', 60, agora)).toBeNull(); // exatamente agora
     expect(momentoLembrete('2026-12-04 09:00:00', 60, agora)).toBeNull(); // marcação já passou
+  });
+});
+
+describe('#CODIGO no ecrã de confirmação', () => {
+  test('aparece só se o email não foi enviado', () => {
+    expect(codigoParaMostrar('123456', false)).toBe('123456');
+    expect(codigoParaMostrar('123456', true)).toBeNull();
+  });
+  test('sem código do servidor (ou vazio) não mostra nada', () => {
+    expect(codigoParaMostrar(null, false)).toBeNull();
+    expect(codigoParaMostrar('  ', false)).toBeNull();
   });
 });
