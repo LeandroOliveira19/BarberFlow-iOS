@@ -1,5 +1,5 @@
 // Detalhe do barbeiro: foto grande, especialidades, "Sobre", Instagram e "Marcar com …".
-import { router, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
@@ -25,12 +25,13 @@ export default function DetalheBarbeiro() {
   useEffect(() => { carregar(); }, [carregar]);
 
   if (erro) return <Ecra comCabecalho><AvisoErro texto={erro} tentar={carregar} rotulo={t('comum.tentar_de_novo')} /></Ecra>;
-  if (!b) return <Ecra comCabecalho><Texto v="secundario">{t('comum.a_carregar')}</Texto></Ecra>;
+  // A foto é o alvo do zoom do iOS (já existe enquanto os dados carregam)
+  if (!b) return <Ecra comCabecalho><Link.AppleZoomTarget><View style={e.foto} /></Link.AppleZoomTarget></Ecra>;
 
   const especialidades = (b.especialidades ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   return (
     <Ecra comCabecalho>
-      <Entrada><View style={e.foto}><FotoOuIniciais barbeiro={b} tamanho={72} /></View></Entrada>
+      <Link.AppleZoomTarget><View style={e.foto}><FotoOuIniciais barbeiro={b} tamanho={72} /></View></Link.AppleZoomTarget>
       <Entrada indice={1}><Texto v="titulo">{b.nome}</Texto></Entrada>
       {especialidades.length > 0 && (
         <Entrada indice={2} estilo={e.chips}>

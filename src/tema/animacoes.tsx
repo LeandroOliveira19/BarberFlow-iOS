@@ -1,4 +1,4 @@
-// Animações próprias da app iOS: toque com mola e vibração, entradas em cascata, texto que sobe palavra a palavra,
+// Animações próprias da app iOS: toque com mola e vibração, entradas suaves, texto que sobe palavra a palavra,
 // brilho dourado que atravessa o cartão da barbearia e o visto do sucesso. Com "Reduzir movimento" ligado, ficam paradas.
 import * as Haptics from 'expo-haptics';
 
@@ -6,7 +6,7 @@ import { preferencias } from '@/dados/preferencias';
 import { useEffect, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, {
-  Easing, FadeInDown, FadeInUp, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence,
+  Easing, FadeIn, FadeInDown, FadeInUp, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence,
   withSpring, withTiming, ZoomIn,
 } from 'react-native-reanimated';
 
@@ -48,11 +48,15 @@ export function Tocavel({ children, aoTocar, desligado, estilo, escala = 0.95, v
   );
 }
 
-/** Entrada em cascata: cada elemento sobe e aparece com mola, um pouco depois do anterior. */
+/** Entrada ao estilo Apple: cada elemento aparece com um esbatimento e um deslize curto e suave (sem mola nem ressalto). */
+const entradaSuave = (indice: number) =>
+  FadeInDown.delay(Math.min(indice, 6) * 45).duration(420).easing(Easing.out(Easing.cubic))
+    .withInitialValues({ opacity: 0, transform: [{ translateY: 10 }] });
+
 export function Entrada({ children, indice = 0, estilo }: { children: ReactNode; indice?: number; estilo?: StyleProp<ViewStyle> }) {
   const parado = useReducedMotion();
   return (
-    <Animated.View style={estilo} entering={parado ? undefined : FadeInDown.delay(Math.min(indice, 8) * 70).springify().damping(18)}>
+    <Animated.View style={estilo} entering={parado ? undefined : entradaSuave(indice)}>
       {children}
     </Animated.View>
   );
@@ -94,13 +98,13 @@ export function BrilhoDourado({ cor }: { cor: string }) {
   );
 }
 
-/** Círculo do sucesso: cresce com mola e o visto aparece logo a seguir, com a vibração de sucesso. */
+/** Círculo do sucesso: cresce com mola e o visto (símbolo SF) aparece logo a seguir, com a vibração de sucesso. */
 export function VistoSucesso({ estiloCirculo, children }: { estiloCirculo: StyleProp<ViewStyle>; children: ReactNode }) {
   const parado = useReducedMotion();
   useEffect(() => { vibrar('sucesso'); }, []);
   return (
     <Animated.View style={estiloCirculo} entering={parado ? undefined : ZoomIn.springify().damping(11)}>
-      <Animated.View entering={parado ? undefined : ZoomIn.delay(250).springify().damping(9)}>{children}</Animated.View>
+      <Animated.View entering={parado ? undefined : FadeIn.delay(200).duration(250)}>{children}</Animated.View>
     </Animated.View>
   );
 }

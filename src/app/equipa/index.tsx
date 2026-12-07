@@ -1,14 +1,14 @@
-// Equipa: grelha de barbeiros (foto ou iniciais, com o nome por cima); tocar abre o detalhe.
-import { router } from 'expo-router';
+// Equipa: grelha de barbeiros (foto ou iniciais, com o nome por cima); tocar abre o detalhe com o zoom do iOS.
+import { Link } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { api } from '@/api';
 import type { Barbeiro } from '@/dados/tipos';
 import { t, textoErro } from '@/i18n';
 import { FotoOuIniciais } from '@/componentes/FotoOuIniciais';
 import { AvisoErro, Texto, useEstilos, useMargemTopo, useTema, type Cores } from '@/tema';
-import { Entrada, Tocavel } from '@/tema/animacoes';
+import { Entrada, vibrar } from '@/tema/animacoes';
 
 export default function Equipa() {
   const [lista, setLista] = useState<Barbeiro[]>([]);
@@ -44,14 +44,18 @@ export default function Equipa() {
       }
       renderItem={({ item, index }) => (
         <Entrada indice={index} estilo={{ flex: 1 }}>
-          <Tocavel estilo={e.cartao} rotulo={item.nome} escala={0.96}
-            aoTocar={() => router.push({ pathname: '/equipa/[id]', params: { id: item.id } })}>
-            <FotoOuIniciais barbeiro={item} tamanho={44} />
-            <View style={e.rodape}>
-              <Texto v="subtitulo" linhas={1} estilo={{ color: '#FFFFFF' }}>{item.nome}</Texto>
-              {item.especialidades ? <Texto v="pequeno" linhas={1} estilo={{ color: 'rgba(255,255,255,0.75)' }}>{item.especialidades}</Texto> : null}
-            </View>
-          </Tocavel>
+          {/* Zoom do iOS 18+: o cartão cresce até ao ecrã de detalhe e encolhe de volta ao voltar */}
+          <Link href={{ pathname: '/equipa/[id]', params: { id: item.id } }} asChild>
+            <Link.AppleZoom>
+              <Pressable style={e.cartao} accessibilityRole="button" accessibilityLabel={item.nome} onPressIn={() => vibrar('leve')}>
+                <FotoOuIniciais barbeiro={item} tamanho={44} />
+                <View style={e.rodape}>
+                  <Texto v="subtitulo" linhas={1} estilo={{ color: '#FFFFFF' }}>{item.nome}</Texto>
+                  {item.especialidades ? <Texto v="pequeno" linhas={1} estilo={{ color: 'rgba(255,255,255,0.75)' }}>{item.especialidades}</Texto> : null}
+                </View>
+              </Pressable>
+            </Link.AppleZoom>
+          </Link>
         </Entrada>
       )}
     />

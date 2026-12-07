@@ -1,5 +1,6 @@
 // Marcar, passo 3: o código de 6 dígitos enviado por email; depois o ecrã de sucesso.
 import { router, useFocusEffect } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -70,7 +71,12 @@ export default function Verificar() {
     return (
       <Ecra comCabecalho>
         <View style={estilos.sucesso}>
-          <VistoSucesso estiloCirculo={estilos.circulo}><Texto estilo={{ fontSize: 48, color: cores.dourado }}>✓</Texto></VistoSucesso>
+          <VistoSucesso estiloCirculo={estilos.circulo}>
+            {/* Símbolo SF da Apple com o efeito nativo de ressalto */}
+            <SymbolView name="checkmark" weight="bold" size={52} tintColor={cores.dourado}
+              animationSpec={{ effect: { type: 'bounce', wholeSymbol: true, direction: 'up' }, speed: 0.8 }}
+              fallback={<Texto estilo={{ fontSize: 48, color: cores.dourado }}>✓</Texto>} />
+          </VistoSucesso>
           <Entrada indice={3}><Texto v="titulo" estilo={{ textAlign: 'center' }}>{t('verificar.sucesso')}</Texto></Entrada>
           <Entrada indice={4} estilo={{ alignSelf: 'stretch' }}><Cartao>
             <Texto estilo={{ textAlign: 'center' }}>
