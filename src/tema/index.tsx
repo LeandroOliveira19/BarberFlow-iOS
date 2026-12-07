@@ -1,4 +1,4 @@
-// Visual igual ao da app Android, do site e da gestão: preto, dourado e branco-pérola; letras Inter e Cinzel.
+// #TEMA #LOGO: cores (preto e dourado), letras Inter e Cinzel e componentes base.
 import { useMemo, type ReactNode } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {

@@ -1,4 +1,4 @@
-// Lembretes das marcações (notificações locais do iPhone, funcionam sem rede) e eventos no Calendário.
+// #LEMBRETE #CALENDARIO: notificações locais das marcações (sem rede) e eventos no Calendário do iPhone.
 import * as Calendar from 'expo-calendar/legacy';
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';

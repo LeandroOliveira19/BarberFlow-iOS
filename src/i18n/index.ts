@@ -1,4 +1,4 @@
-// Textos da app em português e inglês; a língua é a do telemóvel (inglês para qualquer língua que não seja português).
+// #I18N: português ou inglês, conforme a língua do iPhone; t() devolve o texto traduzido.
 import { getLocales } from 'expo-localization';
 
 import { chaveErro, usarMensagemDoServidor } from '../regras';
@@ -11,6 +11,7 @@ export const idioma: 'pt' | 'en' = getLocales()[0]?.languageCode === 'pt' ? 'pt'
 const textos: Record<string, string> = idioma === 'pt' ? pt : en;
 
 /** Texto traduzido; {nome} é trocado pelos valores dados. */
+// #I18N
 export function t(chave: keyof Textos, valores: Record<string, string | number> = {}): string {
   const base = textos[chave] ?? pt[chave] ?? String(chave);
   return base.replace(/\{(\w+)\}/g, (_, k) => String(valores[k] ?? ''));

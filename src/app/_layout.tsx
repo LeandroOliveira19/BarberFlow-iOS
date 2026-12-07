@@ -1,4 +1,4 @@
-// Raiz da app: carrega as fontes, aplica o tema escuro e mostra os 5 separadores nativos do iOS.
+// #NAVEGACAO: raiz da app (fontes, tema escuro e os 5 separadores nativos do iOS).
 import { useFonts } from 'expo-font';
 import { DarkTheme, ThemeProvider } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';

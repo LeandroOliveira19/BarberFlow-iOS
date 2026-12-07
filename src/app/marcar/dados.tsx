@@ -1,4 +1,4 @@
-// Marcar, passo 2: nome, telemóvel, email e "para quem é"; pede a marcação e o envio do código.
+// #MARCAR #LOGIN: passo 2, os dados do cliente; pede a marcação e o envio do código.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, StyleSheet, TextInput, View } from 'react-native';
@@ -41,6 +41,7 @@ export default function Dados() {
     armazenamento.cliente().then((c) => { if (c) { setNome(c.nome); setTel(c.telemovel); setEmail(c.email); } });
   }, []);
 
+  // #LOGIN (1/2): valida os dados e pede a marcação; a API envia o código de 6 dígitos
   const enviar = async () => {
     const e = {
       nome: nomeValido(nome) ? null : t('dados.erro_nome'),

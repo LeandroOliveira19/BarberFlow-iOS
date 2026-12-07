@@ -1,5 +1,4 @@
-// Animações próprias da app iOS: toque com mola e vibração, entradas suaves, texto que sobe palavra a palavra,
-// brilho dourado que atravessa o cartão da barbearia e o visto do sucesso. Com "Reduzir movimento" ligado, ficam paradas.
+// #ANIMACAO: toque com vibração, entradas suaves, palavra a palavra, faixa dourada e visto do sucesso (param com "Reduzir movimento").
 import * as Haptics from 'expo-haptics';
 
 import { preferencias } from '@/dados/preferencias';

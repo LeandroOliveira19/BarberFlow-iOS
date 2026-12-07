@@ -1,4 +1,4 @@
-// Equipa: grelha de barbeiros (foto ou iniciais, com o nome por cima); tocar abre o detalhe com o zoom do iOS.
+// #LISTA #DETALHE: grelha da equipa; tocar abre o detalhe com o zoom do iOS 18.
 import { Link } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';

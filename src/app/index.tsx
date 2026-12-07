@@ -1,4 +1,4 @@
-// Início: saudação, Definições, próxima marcação, dados e contactos da barbearia e reviews do Google.
+// #INICIO #MENU: saudação, botão das Definições, próxima marcação, contactos e reviews (#LISTA).
 import { router, useFocusEffect } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';

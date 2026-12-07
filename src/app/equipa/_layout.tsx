@@ -1,4 +1,4 @@
-// Pilha de ecrãs da Equipa: a lista e o detalhe de cada barbeiro (com botão de voltar).
+// #NAVEGACAO: pilha da Equipa (lista → detalhe, com botão de voltar).
 import { Stack } from 'expo-router';
 
 import { useOpcoesCabecalho } from '@/tema/cabecalho';

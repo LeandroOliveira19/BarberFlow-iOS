@@ -1,4 +1,4 @@
-// Foto do barbeiro ou, sem foto, as iniciais em Cinzel (como na app Android).
+// #EQUIPA: foto do barbeiro ou, sem foto, as iniciais em Cinzel.
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 

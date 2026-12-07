@@ -1,3 +1,4 @@
+// #I18N: textos em português.
 export const pt = {
   'tab.inicio': 'Início',
   'tab.servicos': 'Serviços',

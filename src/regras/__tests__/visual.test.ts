@@ -1,4 +1,4 @@
-// Regras novas da app iOS: carrossel de uma semana, data do calendário e texto sem cortes.
+// #TESTES: semana do carrossel, data do calendário e texto sem cortes.
 import { describe, expect, test } from '@jest/globals';
 import { alturaLinha, avaliarData, diasDaSemana } from '..';
 

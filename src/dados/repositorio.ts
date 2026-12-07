@@ -1,4 +1,4 @@
-// Único sítio que junta a API e os dados do telemóvel (os ecrãs só falam com este ficheiro), como na app Android.
+// #REPOSITORIO: único sítio que junta a API e os dados do telemóvel (os ecrãs só falam com este ficheiro).
 import { api, type Resultado } from '../api';
 import { armazenamento, type Pendente } from './armazenamento';
 import { adicionarAoCalendario, cancelarTodosLembretes, esquecerEventos, pedirNotificacoes, reagendarLembretes, tirarDoCalendario } from './lembretes';
@@ -70,6 +70,7 @@ export const repositorio = {
   },
 
   /** Apaga os dados do cliente e os lembretes deste telemóvel (os eventos já criados no Calendário ficam lá). */
+  // #LOGOUT
   async terminarSessao(): Promise<void> {
     await armazenamento.terminarSessao();
     await cancelarTodosLembretes();

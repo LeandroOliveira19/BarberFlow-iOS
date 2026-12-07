@@ -1,4 +1,4 @@
-// As mesmas regras e casos da app Android (testes JVM), para as duas apps se comportarem igual.
+// #TESTES: as mesmas regras e casos da app Android.
 import { describe, expect, test } from '@jest/globals';
 import {
   diasCarrossel, separarPorPeriodo, podeAlterar, podeContactar, podeMarcarOutraVez,

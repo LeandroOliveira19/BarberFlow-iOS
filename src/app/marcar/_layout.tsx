@@ -1,4 +1,4 @@
-// Pilha de ecrãs do Marcar: escolha → os teus dados → código e sucesso; a lista de serviços abre numa folha que sobe de baixo.
+// #NAVEGACAO #MARCAR: pilha do Marcar (escolha → dados → código e sucesso); os serviços abrem numa folha.
 import { Stack } from 'expo-router';
 
 import { t } from '@/i18n';

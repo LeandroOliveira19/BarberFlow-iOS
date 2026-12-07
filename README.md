@@ -56,6 +56,20 @@ npx tsc --noEmit        # tipos
 npx expo lint           # lint
 ```
 
+## Encontrar cada parte no código
+
+Cada ficheiro começa com um comentário com palavras-chave (as mesmas da app Android). No VS Code,
+**Ctrl+Shift+F** e pesquisar a palavra:
+
+| Palavra-chave | O que mostra |
+|---|---|
+| `#LOGIN`, `#MANTER_LOGIN`, `#LOGOUT` | identificação com o código, sessão guardada e terminar sessão |
+| `#JSON`, `#LISTA`, `#DETALHE` | pedidos à API, listas (FlatList) e detalhe do barbeiro |
+| `#NAVEGACAO`, `#MENU`, `#I18N` | separadores e pilhas (Expo Router), Definições e português/inglês |
+| `#MARCAR`, `#CALENDARIO`, `#LEMBRETE`, `#DEFINICOES` | marcação, "Outra data", lembretes e preferências |
+| `#TEMA`, `#LOGO`, `#ANIMACAO` | cores, letras, ícone e animações do iOS |
+| `#REPOSITORIO`, `#REGRAS`, `#TESTES` | repositório, regras puras e testes Jest |
+
 ## Estrutura
 
 ```

@@ -1,4 +1,4 @@
-// Dados guardados no telemóvel (AsyncStorage): o cliente, a sessão, as marcações e a marcação por confirmar.
+// #MANTER_LOGIN: dados guardados no telemóvel (AsyncStorage): cliente, sessão, marcações e marcação por confirmar.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { MarcacaoLocal } from './tipos';
@@ -23,6 +23,7 @@ export const armazenamento = {
   cliente: () => ler<Cliente | null>(CHAVES.cliente, null),
   guardarCliente: (c: Cliente) => escrever(CHAVES.cliente, c),
 
+  // #MANTER_LOGIN: a sessão fica no AsyncStorage e continua depois de fechar a app
   sessaoAtiva: () => ler<boolean>(CHAVES.sessao, false),
   marcarSessao: (ativa: boolean) => escrever(CHAVES.sessao, ativa),
 

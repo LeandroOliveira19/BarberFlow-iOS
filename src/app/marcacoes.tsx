@@ -1,4 +1,4 @@
-// Marcações: a lista guardada no telemóvel (funciona sem rede), atualizar, cancelar, contactar e terminar sessão.
+// #LISTA #LOGOUT: as marcações guardadas no telemóvel (sem rede), atualizar, cancelar, contactar e terminar sessão.
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, FlatList, Linking, RefreshControl, StyleSheet, View } from 'react-native';
@@ -51,6 +51,7 @@ export default function Marcacoes() {
       },
     ]);
 
+  // #LOGOUT: botão "Terminar sessão" nas Marcações
   const terminarSessao = () =>
     Alert.alert(t('sessao.terminar_titulo'), t('sessao.terminar_texto'), [
       { text: t('comum.cancelar'), style: 'cancel' },

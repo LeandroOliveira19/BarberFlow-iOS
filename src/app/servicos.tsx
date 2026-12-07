@@ -1,4 +1,4 @@
-// Serviços: lista vinda da API (FlatList, o equivalente ao RecyclerView) com ícone por tipo, duração e preço.
+// #LISTA #JSON: serviços vindos da API (FlatList, o equivalente ao RecyclerView).
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';

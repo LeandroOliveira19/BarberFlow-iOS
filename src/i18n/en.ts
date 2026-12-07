@@ -1,3 +1,4 @@
+// #I18N: textos em inglês (as mesmas chaves de pt.ts).
 import type { pt } from './pt';
 
 export const en: Record<keyof typeof pt, string> = {

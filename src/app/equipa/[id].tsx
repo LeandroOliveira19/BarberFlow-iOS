@@ -1,4 +1,4 @@
-// Detalhe do barbeiro: foto grande, especialidades, "Sobre", Instagram e "Marcar com …".
+// #DETALHE: detalhe do barbeiro (foto, especialidades, "Sobre", Instagram e "Marcar com …").
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';

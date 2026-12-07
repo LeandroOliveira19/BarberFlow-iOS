@@ -1,4 +1,4 @@
-// Marcar, passo 1: serviço (folha ao estilo Apple), barbeiro, uma semana de dias + "Outra data" (calendário) e horários livres.
+// #MARCAR: passo 1 (serviço, barbeiro, uma semana de dias + "Outra data" e horários livres).
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
@@ -109,6 +109,7 @@ export default function Marcar() {
   const s = servicos.find((x) => x.id === servico);
   const b = barbeiros.find((x) => x.id === barbeiro);
 
+  // #CALENDARIO: "Outra data" no calendário do iPhone
   const escolherData = (d?: Date) => {
     if (!d || !barbearia) return;
     const iso = paraIso(d);

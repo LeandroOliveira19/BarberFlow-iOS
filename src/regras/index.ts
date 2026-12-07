@@ -1,5 +1,4 @@
-// Regras da app (as mesmas da app Android). Funções puras, testadas com Jest.
-// As datas vêm da API como "2026-11-24 15:00:00" (hora de Lisboa) e comparam-se como texto.
+// #REGRAS: regras da app (as mesmas da Android), funções puras testadas com Jest.
 import type { MarcacaoLocal } from '../dados/tipos';
 
 /** "2026-11-24 15:00:00" → milissegundos (as duas datas comparadas estão na mesma hora de Lisboa). */

@@ -1,4 +1,4 @@
-// Dados da API (os mesmos campos JSON que a app Android lê) e da marcação guardada no telemóvel.
+// #JSON: campos dos dados da API e da marcação guardada no telemóvel.
 
 export type Barbearia = {
   id: number;

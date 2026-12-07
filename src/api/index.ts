@@ -1,4 +1,4 @@
-// Pedidos à API do BarberFlow (a mesma da app Android): index.php?r=<rota>, respostas em JSON.
+// #JSON: pedidos à API (a mesma da app Android), index.php?r=<rota>; as respostas vêm em JSON.
 import type { Barbearia, Barbeiro, Review, Servico } from '../dados/tipos';
 
 /** Servidor da UA por omissão; para testar com o XAMPP do PC: EXPO_PUBLIC_API_BASE=http://10.0.2.2:8080/projeto/projeto/api/v1/index.php */
@@ -20,6 +20,7 @@ export type Verificacao = { marcacao_id: number; estado: string; token: string }
 export type Reenvio = { codigo_expira_em: string; email_enviado: boolean; codigo_dev: string | null };
 
 /** Faz o pedido e converte tudo (sucesso, erro da API, falha de rede) num Resultado. */
+// #JSON: faz o pedido e converte a resposta JSON (ou o erro) num Resultado
 async function pedido<T>(rota: string, opcoes: { query?: Record<string, string | number | undefined>; corpo?: object } = {}): Promise<Resultado<T>> {
   const qs = new URLSearchParams({ r: rota });
   for (const [k, v] of Object.entries(opcoes.query ?? {})) if (v !== undefined) qs.set(k, String(v));

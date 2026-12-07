@@ -1,4 +1,4 @@
-// Marcar, passo 3: o código de 6 dígitos enviado por email; depois o ecrã de sucesso.
+// #LOGIN #MANTER_LOGIN: passo 3, o código de 6 dígitos; depois o ecrã de sucesso.
 import { router, useFocusEffect } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';
@@ -41,6 +41,7 @@ export default function Verificar() {
     setTimeout(() => router.dismissTo('/marcar'), 1500);
   };
 
+  // #LOGIN (2/2) + #MANTER_LOGIN: código certo → marcação confirmada e sessão guardada
   const confirmar = async () => {
     if (!pendente) return;
     const c = codigo.replace(/\D/g, '');

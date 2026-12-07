@@ -1,4 +1,4 @@
-// Definições da app: leitura segura das preferências guardadas e a hora do lembrete da marcação.
+// #TESTES #DEFINICOES: preferências guardadas e hora do lembrete.
 import { describe, expect, test } from '@jest/globals';
 import { lerPreferencias, momentoLembrete, PREFERENCIAS_OMISSAO } from '..';
 

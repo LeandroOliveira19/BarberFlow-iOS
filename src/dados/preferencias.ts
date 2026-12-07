@@ -1,4 +1,4 @@
-// Definições do cliente guardadas no telemóvel (lembrete, calendário, vibração), com uma cópia em memória para leitura imediata.
+// #DEFINICOES: preferências do cliente guardadas no telemóvel, com uma cópia em memória.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { lerPreferencias, type Preferencias } from '../regras';

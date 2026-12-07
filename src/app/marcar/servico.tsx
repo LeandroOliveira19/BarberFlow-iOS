@@ -1,4 +1,4 @@
-// Folha ao estilo Apple com todos os serviços: tocar escolhe (com visto ✓) e fecha a folha.
+// #MARCAR #LISTA: folha ao estilo Apple com os serviços; tocar escolhe e fecha.
 import { router, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';

@@ -1,4 +1,4 @@
-// Folha de Definições (abre do Início, ao estilo dos Ajustes do iPhone): lembretes, calendário, os meus dados, vibração, idioma e sessão.
+// #DEFINICOES #MENU: lembretes, calendário, os meus dados, vibração, idioma e terminar sessão (#LOGOUT).
 import Constants from 'expo-constants';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Alert, Linking, Modal, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
@@ -76,6 +76,7 @@ export function Definicoes({ visivel, aoFechar, aoTerminarSessao }: { visivel: b
     vibrar('sucesso');
   };
 
+  // #LOGOUT: "Terminar sessão" nas Definições
   const terminar = () => Alert.alert(t('sessao.terminar_titulo'), t('sessao.terminar_texto'), [
     { text: t('comum.cancelar'), style: 'cancel' },
     { text: t('sessao.terminar'), style: 'destructive', onPress: async () => { await repositorio.terminarSessao(); aoTerminarSessao(); aoFechar(); } },

@@ -1,4 +1,4 @@
-// Ícone do serviço pelo tipo (corte, barba, corte + barba, tratamento), com símbolos SF do iPhone.
+// #SERVICOS: ícone do serviço pelo tipo, com símbolos SF do iPhone.
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { StyleSheet, View } from 'react-native';
 
