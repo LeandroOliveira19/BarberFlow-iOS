@@ -57,6 +57,7 @@ export const api = {
     pedido<Verificacao>(`marcacoes/${id}/verificar`, { corpo: { codigo, token_pendente: tokenPendente } }),
   reenviar: (id: number, tokenPendente: string) => pedido<Reenvio>(`marcacoes/${id}/reenviar`, { corpo: { token_pendente: tokenPendente } }),
   marcacoes: (pares: { id: number; token: string }[]) =>
-    pedido<MarcacaoApi[]>('marcacoes', { query: { tokens: pares.map((p) => `${p.id}:${p.token}`).join(',') } }),
+    // No corpo, para os tokens não ficarem no URL (nem nos registos do servidor)
+    pedido<MarcacaoApi[]>('marcacoes', { corpo: { tokens: pares.map((p) => `${p.id}:${p.token}`).join(',') } }),
   cancelar: (id: number, token: string) => pedido<MarcacaoApi>(`marcacoes/${id}/cancelar`, { corpo: { token } }),
 };
